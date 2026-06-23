@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glamour Fashion Store</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- ========== HEADER ========== -->
+    <header>
+        <div class="logo">👗 Glamour</div>
+        <nav>
+            <ul>
+                <li><a href="#products">အသစ်များ</a></li>
+                <li><a href="#men">အမျိုးသား</a></li>
+                <li><a href="#women">အမျိုးသမီး</a></li>
+                <li><a href="#admin">Admin</a></li>
+            </ul>
+        </nav>
+        <div class="header-right">
+            <a href="pages/login.html" class="login-btn">ဝင်ရန်</a>
+            <div class="cart-icon">
+                🛒 <span id="cartCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>နွေရာသီ ဖက်ရှင်စုဆောင်းမှု</h1>
+            <p>၅၀% အထိ လျှော့စျေး</p>
+            <button onclick="scrollToProducts()">ဈေးဝယ်မည်</button>
+        </div>
+    </section>
+
+    <!-- ========== PRODUCTS SECTION ========== -->
+    <section class="products" id="products">
+        <h2>🔥 ထိပ်တန်းကုန်ပစ္စည်းများ</h2>
+        
+        <!-- Filter Buttons -->
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">အားလုံး</button>
+            <button class="filter-btn" data-filter="men">အမျိုးသား</button>
+            <button class="filter-btn" data-filter="women">အမျိုးသမီး</button>
+            <button class="filter-btn" data-filter="accessories">ဆက်စပ်ပစ္စည်း</button>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="grid" id="productGrid"></div>
+    </section>
+
+    <!-- ========== ADMIN PANEL ========== -->
+    <section class="admin-panel" id="admin">
+        <h2>🔐 Admin Panel</h2>
+        
+        <!-- Add Product Form -->
+        <div class="admin-form">
+            <h3>➕ ကုန်ပစ္စည်းအသစ်ထည့်ရန်</h3>
+            <div class="form-group">
+                <input type="text" id="prodName" placeholder="ကုန်ပစ္စည်းအမည်">
+                <input type="text" id="prodPrice" placeholder="ဈေးနှုန်း (ဥပမာ - ၄၅,၀၀၀ ကျပ်)">
+                <input type="text" id="prodImg" placeholder="ပုံလိပ်စာ (URL)">
+                <select id="prodCategory">
+                    <option value="men">အမျိုးသား</option>
+                    <option value="women">အမျိုးသမီး</option>
+                    <option value="accessories">ဆက်စပ်ပစ္စည်း</option>
+                </select>
+                <button onclick="addProduct()">ထည့်မည်</button>
+            </div>
+        </div>
+
+        <!-- Product List (Admin) -->
+        <div class="admin-list">
+            <h3>📋 ကုန်ပစ္စည်းစာရင်း (စီမံရန်)</h3>
+            <div id="adminProductList"></div>
+        </div>
+
+        <!-- Orders -->
+        <div class="admin-orders">
+            <h3>📦 အော်ဒါစာရင်း</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>အော်ဒါနံပါတ်</th>
+                        <th>ကုန်ပစ္စည်း</th>
+                        <th>အရေအတွက်</th>
+                        <th>စုစုပေါင်းဈေး</th>
+                        <th>အခြေအနေ</th>
+                    </tr>
+                </thead>
+                <tbody id="ordersTableBody">
+                    <tr>
+                        <td>#001</td>
+                        <td>နွေစကတ်</td>
+                        <td>၂</td>
+                        <td>၉၀,၀၀၀ ကျပ်</td>
+                        <td><span class="status delivered">ပို့ပြီး</span></td>
+                    </tr>
+                    <tr>
+                        <td>#002</td>
+                        <td>ပိတ်စအင်္ကျီ</td>
+                        <td>၁</td>
+                        <td>၃၈,၀၀၀ ကျပ်</td>
+                        <td><span class="status pending">စောင့်ဆိုင်နေ</span></td>
+                    </tr>
+                    <tr>
+                        <td>#003</td>
+                        <td>ဂျင်းဘောင်းဘီ</td>
+                        <td>၃</td>
+                        <td>၁၅၆,၀၀၀ ကျပ်</td>
+                        <td><span class="status processing">ဆောင်ရွက်နေ</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>👗 Glamour</h4>
+                <p>မြန်မာနိုင်ငံ၏ ထိပ်တန်းဖက်ရှင်စတိုး</p>
+            </div>
+            <div class="footer-section">
+                <h4>လင့်များ</h4>
+                <ul>
+                    <li><a href="#">အကြောင်းအရာ</a></li>
+                    <li><a href="#">ဝန်ဆောင်မှုများ</a></li>
+                    <li><a href="#">ဆက်သွယ်ရန်</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>ဆက်သွယ်ရန်</h4>
+                <p>📞 09-XXX-XXX-XXX</p>
+                <p>📧 info@glamour.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Glamour Fashion Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+</html>

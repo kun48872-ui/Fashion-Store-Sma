@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ကုန်ပစ္စည်းအသေးစိတ် - Glamour</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <style>
+        /* ===== PRODUCT DETAIL ===== */
+        .product-detail {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 4px 25px rgba(0,0,0,0.06);
+        }
+
+        .product-detail-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 16px;
+            background: #f8f5f0;
+        }
+
+        .product-detail-info h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .product-detail-info .category-tag {
+            display: inline-block;
+            padding: 4px 18px;
+            background: #f0ebe5;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .product-detail-info .price {
+            font-size: 32px;
+            font-weight: 700;
+            color: #e74c3c;
+            margin-bottom: 20px;
+        }
+
+        .product-detail-info .description {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            font-size: 16px;
+        }
+
+        .product-detail-info .specs {
+            background: #f8f5f0;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .product-detail-info .specs li {
+            list-style: none;
+            padding: 8px 0;
+            border-bottom: 1px solid #e8e3dc;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .product-detail-info .specs li:last-child {
+            border-bottom: none;
+        }
+
+        .product-detail-info .specs .label {
+            color: #888;
+            font-weight: 500;
+        }
+
+        .product-detail-info .specs .value {
+            font-weight: 600;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .quantity-selector label {
+            font-weight: 600;
+        }
+
+        .quantity-selector input {
+            width: 60px;
+            padding: 10px;
+            text-align: center;
+            border: 2px solid #e0dcd6;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .quantity-selector input:focus {
+            border-color: #1a1a1a;
+            outline: none;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .action-buttons button {
+            padding: 14px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            flex: 1;
+        }
+
+        .btn-add-cart {
+            background: #1a1a1a;
+            color: white;
+        }
+
+        .btn-add-cart:hover {
+            background: #e74c3c;
+            transform: translateY(-2px);
+        }
+
+        .btn-buy-now {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-buy-now:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        .btn-back {
+            background: #f0ebe5;
+            color: #1a1a1a;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        .btn-back:hover {
+            background: #ddd;
+        }
+
+        /* ===== RELATED PRODUCTS ===== */
+        .related-products {
+            max-width: 1200px;
+            margin: 0 auto 60px;
+            padding: 0 20px;
+        }
+
+        .related-products h2 {
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 25px;
+        }
+
+        .related-card {
+            background: white;
+            border-radius: 16px;
+            padding: 18px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .related-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .related-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .related-card h4 {
+            margin: 12px 0 6px;
+            font-size: 16px;
+        }
+
+        .related-card .price {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+
+        /* ===== REVIEWS ===== */
+        .reviews-section {
+            max-width: 1200px;
+            margin: 0 auto 60px;
+            padding: 0 20px;
+        }
+
+        .reviews-section h2 {
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        .review-card {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+        }
+
+        .review-card .reviewer {
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .review-card .stars {
+            color: #f39c12;
+            font-size: 18px;
+        }
+
+        .review-card .review-text {
+            color: #555;
+            margin-top: 8px;
+        }
+
+        .review-card .review-date {
+            color: #999;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .product-detail {
+                grid-template-columns: 1fr;
+                padding: 20px;
+                margin: 20px 15px;
+                gap: 25px;
+            }
+
+            .product-detail-image img {
+                height: 300px;
+            }
+
+            .product-detail-info h1 {
+                font-size: 24px;
+            }
+
+            .product-detail-info .price {
+                font-size: 26px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .action-buttons button {
+                flex: none;
+                width: 100%;
+            }
+
+            .related-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .product-detail-image img {
+                height: 220px;
+            }
+
+            .related-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="logo">👗 Glamour</div>
+        <nav>
+            <ul>
+                <li><a href="../index.html#products">အသစ်များ</a></li>
+                <li><a href="../index.html#men">အမျိုးသား</a></li>
+                <li><a href="../index.html#women">အမျိုးသမီး</a></li>
+                <li><a href="../index.html#admin">Admin</a></li>
+            </ul>
+        </nav>
+        <div class="header-right">
+            <a href="login.html" class="login-btn">ဝင်ရန်</a>
+            <div class="cart-icon">
+                🛒 <span id="cartCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== PRODUCT DETAIL ===== -->
+    <section class="product-detail" id="productDetail">
+        <div class="product-detail-image">
+            <img id="detailImage" src="https://images.unsplash.com/photo-1583496661160-fb5886a0a4c1?w=600&h=500&fit=crop" alt="Product">
+        </div>
+        <div class="product-detail-info">
+            <span class="category-tag" id="detailCategory">အမျိုးသမီး</span>
+            <h1 id="detailName">နွေစကတ်</h1>
+            <div class="price" id="detailPrice">၄၅,၀၀၀ ကျပ်</div>
+            
+            <div class="description" id="detailDescription">
+                နွေရာသီအတွက် သီးသန့်ထုတ်လုပ်ထားသော စကတ်ဖြစ်ပြီး ပေါ့ပါးပြီး လေဝင်လေထွက်ကောင်းမွန်ပါတယ်။ 
+                အရည်အသွေးမြင့် ပိတ်စဖြင့် ပြုလုပ်ထားကာ နေ့စဉ်ဝတ်ဆင်ရန် သင့်တော်ပါတယ်။
+            </div>
+
+            <div class="specs">
+                <h4 style="margin-bottom: 12px;">📋 ထုတ်ကုန်အချက်အလက်</h4>
+                <li><span class="label">ပစ္စည်းအမျိုးအစား</span><span class="value">၁၀၀% ပိတ်စ</span></li>
+                <li><span class="label">အရွယ်အစား</span><span class="value">S, M, L, XL</span></li>
+                <li><span class="label">အရောင်</span><span class="value">အဖြူ၊ အနက်၊ ပန်းရောင်</span></li>
+                <li><span class="label">ထုတ်လုပ်သည့်နေရာ</span><span class="value">မြန်မာ</span></li>
+            </div>
+
+            <div class="quantity-selector">
+                <label for="quantity">အရေအတွက်</label>
+                <input type="number" id="quantity" value="1" min="1" max="10">
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn-add-cart" onclick="addToCartHandler()">🛒 ခြင်းတောင်းထဲထည့်မည်</button>
+                <button class="btn-buy-now" onclick="buyNow()">⚡ ချက်ချင်းဝယ်မည်</button>
+            </div>
+
+            <button class="btn-back" onclick="goBack()">← နောက်သို့</button>
+        </div>
+    </section>
+
+    <!-- ===== RELATED PRODUCTS ===== -->
+    <section class="related-products">
+        <h2>🔄 အလားတူကုန်ပစ္စည်းများ</h2>
+        <div class="related-grid" id="relatedGrid"></div>
+    </section>
+
+    <!-- ===== REVIEWS ===== -->
+    <section class="reviews-section">
+        <h2>⭐ သုံးသပ်ချက်များ</h2>
+        <div class="review-card">
+            <div class="reviewer">
+                <span>မေမေ</span>
+                <span class="stars">★★★★★</span>
+            </div>
+            <div class="review-text">အရမ်းကြိုက်တယ်။ အရည်အသွေးကောင်းပြီး ဈေးလည်းသင့်တယ်။</div>
+            <div class="review-date">၂ ရက်အကြာ</div>
+        </div>
+        <div class="review-card">
+            <div class="reviewer">
+                <span>ကျော်ကျော်</span>
+                <span class="stars">★★★★☆</span>
+            </div>
+            <div class="review-text">ပို့ဆောင်မှုမြန်တယ်။ ပုံအတိုင်းပဲရတယ်။</div>
+            <div class="review-date">၅ ရက်အကြာ</div>
+        </div>
+        <div class="review-card">
+            <div class="reviewer">
+                <span>စုစု</span>
+                <span class="stars">★★★★★</span>
+            </div>
+            <div class="review-text">နောက်ထပ်ဝယ်ချင်သေးတယ်။ သူငယ်ချင်းတွေကိုလည်း အကြံပေးမယ်။</div>
+            <div class="review-date">၁ ပတ်အကြာ</div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>👗 Glamour</h4>
+                <p>မြန်မာနိုင်ငံ၏ ထိပ်တန်းဖက်ရှင်စတိုး</p>
+            </div>
+            <div class="footer-section">
+                <h4>လင့်များ</h4>
+                <ul>
+                    <li><a href="#">အကြောင်းအရာ</a></li>
+                    <li><a href="#">ဝန်ဆောင်မှုများ</a></li>
+                    <li><a href="#">ဆက်သွယ်ရန်</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>ဆက်သွယ်ရန်</h4>
+                <p>📞 09-XXX-XXX-XXX</p>
+                <p>📧 info@glamour.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Glamour Fashion Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ===== GET PRODUCT ID FROM URL =====
+        function getProductId() {
+            const params = new URLSearchParams(window.location.search);
+            return parseInt(params.get('id'));
+        }
+
+        // ===== SAMPLE PRODUCT DATA (copy from data.js) =====
+        const products = [
+            { id: 1, name: "နွေစကတ်", price: "၄၅,၀၀၀ ကျပ်", category: "women", 
+              img: "https://images.unsplash.com/photo-1583496661160-fb5886a0a4c1?w=600&h=500&fit=crop",
+              description: "နွေရာသီအတွက် သီးသန့်ထုတ်လုပ်ထားသော စကတ်ဖြစ်ပြီး ပေါ့ပါးပြီး လေဝင်လေထွက်ကောင်းမွန်ပါတယ်။ အရည်အသွေးမြင့် ပိတ်စဖြင့် ပြုလုပ်ထားကာ နေ့စဉ်ဝတ်ဆင်ရန် သင့်တော်ပါတယ်။" },
+            { id: 2, name: "ပိတ်စအင်္ကျီ", price: "၃၈,၀၀၀ ကျပ်", category: "men",
+              img: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=600&h=500&fit=crop",
+              description: "အရည်အသွေးမြင့် ပိတ်စဖြင့်ပြုလုပ်ထားသော အင်္ကျီဖြစ်ပြီး သက်တောင့်သက်သာရှိပြီး ခေတ်မီဆန်းသစ်သော ဒီဇိုင်းဖြင့် ပြုလုပ်ထားပါတယ်။" },
+            { id: 3, name: "ဂျင်းဘောင်းဘီ", price: "၅၂,၀၀၀ ကျပ်", category: "men",
+              img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=600&h=500&fit=crop",
+              description: "အရည်အသွေးမြင့် ဂျင်းဖြင့်ပြုလုပ်ထားသော ဘောင်းဘီဖြစ်ပြီး တာရှည်ခံပြီး နေ့စဉ်ဝတ်ဆင်ရန် သင့်တော်ပါတယ်။" },
+            { id: 4, name: "ဖိနပ်အိတ်", price: "၆၀,၀၀၀ ကျပ်", category: "accessories",
+              img: "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600&h=500&fit=crop",
+              description: "ခေတ်မီဆန်းသစ်သော ဒီဇိုင်းဖြင့် ပြုလုပ်ထားသည့် ဖိနပ်အိတ်ဖြစ်ပြီး အသုံးပြုရလွယ်ကူကာ သယ်ဆောင်ရအဆင်ပြေပါတယ်။" },
+            { id: 5, name: "နွေဦးဝတ်စုံ", price: "၇၅,၀၀၀ ကျပ်", category: "women",
+              img: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=600&h=500&fit=crop",
+              description: "နွေဦးရာသီအတွက် သီးသန့်ထုတ်လုပ်ထားသော ဝတ်စုံဖြစ်ပြီး ပေါ့ပါးပြီး လှပသော ဒီဇိုင်းဖြင့် ပြုလုပ်ထားပါတယ်။" },
+            { id: 6, name: "အားကစားဖိနပ်", price: "၆၈,၀၀၀ ကျပ်", category: "men",
+              img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&h=500&fit=crop",
+              description: "အားကစားအတွက် သီးသန့်ထုတ်လုပ်ထားသော ဖိနပ်ဖြစ်ပြီး သက်တောင့်သက်သာရှိပြီး တာရှည်ခံပါတယ်။" }
+        ];
+
+        const categoryNames = {
+            men: 'အမျိုးသား',
+            women: 'အမျိုးသမီး',
+            accessories: 'ဆက်စပ်ပစ္စည်း'
+        };
+
+        // ===== RENDER PRODUCT DETAIL =====
+        function renderProductDetail() {
+            const id = getProductId();
+            const product = products.find(p => p.id === id);
+            
+            if (!product) {
+                document.getElementById('productDetail').innerHTML = `
+                    <div style="grid-column:1/-1; text-align:center; padding:60px;">
+                        <h2>⚠️ ကုန်ပစ္စည်းမတွေ့ပါ</h2>
+                        <button class="btn-back" onclick="goBack()">← နောက်သို့</button>
+                    </div>
+                `;
+                return;
+            }
+
+            document.getElementById('detailImage').src = product.img;
+            document.getElementById('detailCategory').textContent = categoryNames[product.category] || product.category;
+            document.getElementById('detailName').textContent = product.name;
+            document.getElementById('detailPrice').textContent = product.price;
+            document.getElementById('detailDescription').textContent = product.description;
+        }
+
+        // ===== RENDER RELATED PRODUCTS =====
+        function renderRelated() {
+            const id = getProductId();
+            const current = products.find(p => p.id === id);
+            if (!current) return;
+
+            const related = products.filter(p => p.category === current.category && p.id !== id);
+            const grid = document.getElementById('relatedGrid');
+            grid.innerHTML = '';
+
+            if (related.length === 0) {
+                grid.innerHTML = '<p style="grid-column:1/-1; color:#999;">အလားတူကုန်ပစ္စည်းမရှိပါ။</p>';
+                return;
+            }
+
+            related.slice(0, 4).forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'related-card';
+                card.onclick = () => window.location.href = `product-detail.html?id=${p.id}`;
+                card.innerHTML = `
+                    <img src="${p.img}" alt="${p.name}" loading="lazy">
+                    <h4>${p.name}</h4>
+                    <div class="price">${p.price}</div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // ===== CART FUNCTIONS =====
+        let cartCount = 0;
+        let cartItems = [];
+
+        function addToCartHandler() {
+            const id = getProductId();
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            const qty = parseInt(document.getElementById('quantity').value) || 1;
+            for (let i = 0; i < qty; i++) {
+                cartItems.push(id);
+                cartCount++;
+            }
+            updateCartUI();
+            alert(`🛒 ${product.name} (${qty}) ကို ခြင်းတောင်းထဲ ထည့်ပြီးပါပြီ။`);
+        }
+
+        function buyNow() {
+            const id = getProductId();
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+            const qty = parseInt(document.getElementById('quantity').value) || 1;
+            alert(`⚡ ${product.name} (${qty}) ကို ချက်ချင်းဝယ်ယူရန် သွားနေပါပြီ။`);
+            window.location.href = `checkout.html?id=${id}&qty=${qty}`;
+        }
+
+        function updateCartUI() {
+            const el = document.getElementById('cartCount');
+            if (el) el.textContent = cartCount;
+        }
+
+        function goBack() {
+            window.history.back();
+        }
+
+        // ===== INIT =====
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProductDetail();
+            renderRelated();
+            updateCartUI();
+        });
+    </script>
+
+</body>
+</html>

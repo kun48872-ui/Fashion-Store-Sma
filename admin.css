@@ -1,0 +1,174 @@
+/* ===== ADMIN PANEL ===== */
+.admin-panel {
+    margin: 30px 50px 60px;
+    padding: 40px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 4px 25px rgba(0,0,0,0.06);
+}
+
+.admin-panel h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.admin-panel > h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: #e74c3c;
+    margin-top: 8px;
+}
+
+.admin-panel h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+/* ===== Admin Form ===== */
+.admin-form {
+    background: #f8f5f0;
+    padding: 25px;
+    border-radius: 16px;
+    margin-bottom: 35px;
+}
+
+.form-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.form-group input,
+.form-group select {
+    padding: 12px 18px;
+    border: 2px solid #e0dcd6;
+    border-radius: 30px;
+    font-size: 15px;
+    flex: 1 1 180px;
+    background: white;
+    transition: 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #1a1a1a;
+    outline: none;
+}
+
+.form-group button {
+    padding: 12px 35px;
+    background: #1a1a1a;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.form-group button:hover {
+    background: #27ae60;
+}
+
+/* ===== Admin List ===== */
+.admin-list {
+    margin-bottom: 35px;
+}
+
+.admin-list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    border-bottom: 1px solid #f0ebe5;
+    transition: 0.3s;
+}
+
+.admin-list-item:hover {
+    background: #f8f5f0;
+    border-radius: 8px;
+}
+
+.admin-list-item .item-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.admin-list-item .item-info img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.admin-list-item .item-info .item-name {
+    font-weight: 600;
+}
+
+.admin-list-item .item-info .item-price {
+    color: #e74c3c;
+    font-weight: 600;
+}
+
+.admin-list-item .delete-btn {
+    padding: 6px 20px;
+    background: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.admin-list-item .delete-btn:hover {
+    background: #c0392b;
+    transform: scale(1.05);
+}
+
+/* ===== Admin Orders Table ===== */
+.admin-orders table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+.admin-orders th {
+    text-align: left;
+    padding: 12px 15px;
+    background: #f8f5f0;
+    font-weight: 700;
+    border-bottom: 2px solid #e0dcd6;
+}
+
+.admin-orders td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #f0ebe5;
+}
+
+.status {
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.status.delivered {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status.pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status.processing {
+    background: #cce5ff;
+    color: #004085;
+}
